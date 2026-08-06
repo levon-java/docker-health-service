@@ -1,0 +1,15 @@
+package ru.otus.dockerhealth.controller;
+
+import ru.otus.dockerhealth.dto.HealthResponse;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HealthController {
+
+    @GetMapping("/health/")
+    public ResponseEntity<HealthResponse> health() {
+        return ResponseEntity.ok(HealthResponse.ok());
+    }
+}
